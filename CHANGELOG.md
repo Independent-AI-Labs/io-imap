@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Removed the chrono dependency, unmaintained (RUSTSEC-2026-0543). `types::datetime::DateTime` and `NaiveDate` no longer convert from and to chrono types (BREAKING): build them with `new` and read them with their accessors or `timestamp`.
+
+  The imap-codec release still depends on chrono, so Cargo.toml patches it to a fork. A patch does not reach consumers, who repeat it:
+
+  ```toml
+  [patch.crates-io]
+  imap-codec = { git = "https://github.com/Independent-AI-Labs/imap-codec", rev = "828ab176bb2f822512b3364fc386de7c2e684c5a" }
+  ```
+
+- Changed the client-side sort by `DATE` to read the `Date:` header with mime-rs. A date without a zone reads as UTC, where it fell back to the internal date.
+
 ## [0.12.0] - 2026-11-19
 
 ### Changed

@@ -47,4 +47,4 @@ bench = false
 [workspace]
 
 [patch.crates-io]
-io-sasl = { path = "../../io-sasl" }
+imap-codec = { git = "https://github.com/Independent-AI-Labs/imap-codec", rev = "828ab176bb2f822512b3364fc386de7c2e684c5a" }

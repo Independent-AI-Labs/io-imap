@@ -18,7 +18,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [features]
 default = ["client", "rustls-ring", "scram"]
-client = ["dep:base64-codec", "dep:chrono", "dep:mime-rs", "io-sasl/client"]
+client = ["dep:base64-codec", "dep:mime-rs", "io-sasl/client"]
 server = ["io-sasl/server"]
 std = ["client", "imap-codec/tag_generator"]
 scram = ["client", "io-sasl/scram"]
@@ -81,13 +81,17 @@ url = "2"
 [dependencies]
 anyhow = { version = "1", optional = true }
 base64-codec = { version = "0.1", default-features = false, features = ["alloc"], optional = true }
-chrono = { version = "0.4", default-features = false, features = ["alloc"], optional = true }
 imap-codec = { version = "2.0.0-alpha.10", features = ["ext_condstore_qresync", "ext_id", "ext_login_referrals", "ext_mailbox_referrals", "ext_metadata", "ext_namespace", "ext_utf8", "quirk", "quirk_crlf_relaxed", "quirk_id_empty_to_nil", "starttls"] }
 io-sasl = { version = "0.3", default-features = false }
 log = { version = "0.4", default-features = false }
-mime-rs = { version = "0.2", default-features = false, features = ["base64", "encoding"], optional = true }
+mime-rs = { version = "0.2", default-features = false, features = ["base64", "encoding", "parser"], optional = true }
 pimalaya-stream = { version = "0.4", default-features = false, optional = true }
 rand = { version = "0.10", default-features = false, features = ["thread_rng"], optional = true }
 secrecy = { version = "0.10", default-features = false }
 thiserror = { version = "2", default-features = false }
 url = { version = "2.2", default-features = false, optional = true }
+
+# The imap-codec release still depends on chrono (RUSTSEC-2026-0543).
+# A patch does not reach consumers: they repeat it.
+[patch.crates-io]
+imap-codec = { git = "https://github.com/Independent-AI-Labs/imap-codec", rev = "828ab176bb2f822512b3364fc386de7c2e684c5a" }

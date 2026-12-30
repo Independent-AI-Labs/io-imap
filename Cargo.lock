@@ -201,15 +201,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chrono"
-version = "0.4.45"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
 name = "cmake"
 version = "0.1.58"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -610,12 +601,10 @@ dependencies = [
 [[package]]
 name = "imap-codec"
 version = "2.0.0-alpha.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46448c53bb742528ca2ad03786bb11fe0327433ebeb978f208e6b9303513558c"
+source = "git+https://github.com/Independent-AI-Labs/imap-codec?rev=828ab176bb2f822512b3364fc386de7c2e684c5a#828ab176bb2f822512b3364fc386de7c2e684c5a"
 dependencies = [
  "abnf-core",
  "base64",
- "chrono",
  "imap-types",
  "log",
  "nom",
@@ -624,13 +613,11 @@ dependencies = [
 [[package]]
 name = "imap-types"
 version = "2.0.0-alpha.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e481cf9ab998eeea7b4c6b0b638ca21751402340fbaa3932fca5576b4b95a819"
+source = "git+https://github.com/Independent-AI-Labs/imap-codec?rev=828ab176bb2f822512b3364fc386de7c2e684c5a#828ab176bb2f822512b3364fc386de7c2e684c5a"
 dependencies = [
  "base64",
  "bounded-static",
  "bounded-static-derive",
- "chrono",
  "rand",
  "thiserror",
 ]
@@ -657,7 +644,6 @@ version = "0.12.0"
 dependencies = [
  "anyhow",
  "base64-codec",
- "chrono",
  "env_logger",
  "hmac",
  "imap-codec",
@@ -883,6 +869,7 @@ checksum = "64fab22816df54ec4d6650ed93ac149d33b2844315959c2f4aa773b721482ccc"
 dependencies = [
  "base64-codec",
  "encoding_rs",
+ "memchr",
  "quoted-printable-codec",
  "simd-cpu",
 ]
@@ -1422,9 +1409,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",

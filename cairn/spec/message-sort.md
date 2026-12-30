@@ -9,7 +9,7 @@ capability: message-sort
 
 ### Requirement: The client-side sort follows RFC 5256
 
-`ImapMessageSort` with `fallback` set SHALL order the searched messages as a server SORT would (RFC 5256 section 3): `SUBJECT` by the base subject (section 2.1, encoded words decoded), `FROM`, `TO` and `CC` by the `addr-mailbox` of the first address of the list (group markers skipped), `DATE` by the `Date:` instant, its day-of-week ignored (RFC 5322 section 3.3), or, when it cannot be parsed, the internal date, `ARRIVAL` by the internal date and `SIZE` by the size. Strings SHALL compare under `i;ascii-casemap`, a missing one being empty. Messages equal on every criterion SHALL keep their sequence order, which `REVERSE` does not flip. The RFC 5957 `DISPLAYFROM` and `DISPLAYTO` keys are not sorted on.
+`ImapMessageSort` with `fallback` set SHALL order the searched messages as a server SORT would (RFC 5256 section 3): `SUBJECT` by the base subject (section 2.1, encoded words decoded), `FROM`, `TO` and `CC` by the `addr-mailbox` of the first address of the list (group markers skipped), `DATE` by the `Date:` instant, its day-of-week ignored (RFC 5322 section 3.3) and a missing zone read as UTC, or, when it cannot be parsed, the internal date, `ARRIVAL` by the internal date and `SIZE` by the size. Strings SHALL compare under `i;ascii-casemap`, a missing one being empty. Messages equal on every criterion SHALL keep their sequence order, which `REVERSE` does not flip. The RFC 5957 `DISPLAYFROM` and `DISPLAYTO` keys are not sorted on.
 
 #### Scenario: Reply prefixes and encoded words
 
@@ -25,6 +25,11 @@ capability: message-sort
 
 - **WHEN** the fallback sorts by `DATE` messages 1 and 2 dated `Thu, 01 Jan 2026 08:00:00 +0000` and `Thu, 01 Jan 2026 12:00:00 +0000`, and message 3, arrived on 3 January, dated `Mon, 01 Jan 2026 06:00:00 +0000` (a Thursday)
 - **THEN** the order is 3, 1, 2
+
+#### Scenario: Missing zone
+
+- **WHEN** the client-side sort reads the `DATE` key of a message dated `Wed, 11 Nov 2026 06:00:00`
+- **THEN** the key is that of `Wed, 11 Nov 2026 06:00:00 +0000`
 
 ### Requirement: The base subject is extracted in linear work
 

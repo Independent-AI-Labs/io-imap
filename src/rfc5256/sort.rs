@@ -72,7 +72,7 @@
 //! println!("{ids:?}");
 //! ```
 
-use core::{cmp::Ordering, fmt, mem, num::NonZeroU32, str::from_utf8};
+use core::{cmp::Ordering, fmt, mem, num::NonZeroU32};
 
 use alloc::{
     collections::{BTreeMap, BTreeSet},
@@ -80,8 +80,6 @@ use alloc::{
     string::ToString,
     vec::Vec,
 };
-
-use chrono::{DateTime, FixedOffset};
 
 use imap_codec::{
     CommandCodec,
@@ -98,7 +96,7 @@ use imap_codec::{
     },
 };
 use log::{debug, trace};
-use mime::codec::rfc2047;
+use mime::{codec::rfc2047, tree::field::date::parse_date};
 use thiserror::Error;
 
 use crate::{
@@ -459,7 +457,8 @@ fn fetch_items(
 /// compares like with like; `None` sorts before any value.
 #[derive(Debug, Eq, Ord, PartialEq, PartialOrd)]
 enum SortValue {
-    Instant(Option<DateTime<FixedOffset>>),
+    /// Unix seconds.
+    Instant(Option<i64>),
     Size(Option<u32>),
     Text(Vec<u8>),
     Unsorted,
@@ -472,7 +471,7 @@ enum SortValue {
 fn sort_value(key: &SortKey, items: &Vec1<MessageDataItem<'static>>) -> SortValue {
     let internal_date = || {
         items.as_ref().iter().find_map(|item| match item {
-            MessageDataItem::InternalDate(date) => Some(*date.as_ref()),
+            MessageDataItem::InternalDate(date) => Some(date.timestamp()),
             _ => None,
         })
     };
@@ -521,22 +520,14 @@ fn addr_mailbox(addresses: Option<&Vec<Address<'static>>>) -> Vec<u8> {
         .unwrap_or_default()
 }
 
-/// Parses a raw `Date:` header (RFC 5322 / 2822) into a comparable
-/// instant, so `SortKey::Date` orders chronologically rather than by the
-/// header's leading weekday. The ENVELOPE date arrives as bytes; a
-/// non-UTF-8, unparsable, or absent header yields `None`.
+/// Parses a raw `Date:` header (RFC 5322) into Unix seconds, so
+/// `SortKey::Date` orders by instant rather than by the leading weekday.
+/// An unparsable or absent header yields `None`.
 ///
-/// The day-of-week is informational (RFC 5322 section 3.3) and skipped,
-/// chrono rejecting a wrong one.
-fn date_sort_key(raw: Option<&[u8]>) -> Option<DateTime<FixedOffset>> {
-    let raw = from_utf8(raw?).ok()?.trim_start();
-
-    let date = match raw.as_bytes() {
-        &[d, a, y, b',', ..] if [d, a, y].iter().all(u8::is_ascii_alphabetic) => &raw[4..],
-        _ => raw,
-    };
-
-    DateTime::parse_from_rfc2822(date).ok()
+/// The day-of-week is informational (RFC 5322 section 3.3) and ignored; a
+/// missing zone reads as UTC.
+fn date_sort_key(raw: Option<&[u8]>) -> Option<i64> {
+    parse_date(raw?).map(|date| date.to_unix_seconds())
 }
 
 /// Extracts the base subject of a raw subject (RFC 5256 section 2.1).
@@ -1156,14 +1147,29 @@ mod tests {
 
     #[test]
     fn date_sort_key_ignores_a_wrong_weekday() {
-        let expected = DateTime::parse_from_rfc3339("2026-11-11T06:00:00Z").expect("rfc3339");
-
         // 11 Nov 2026 is a Wednesday.
         let date = date_sort_key(Some(b"Mon, 11 Nov 2026 06:00:00 +0000"));
-        assert_eq!(date, Some(expected));
+        assert_eq!(date, Some(1_794_376_800));
 
         assert_eq!(date_sort_key(Some(b"Mon, not a date")), None);
         assert_eq!(date_sort_key(Some(b"Mon,")), None);
+    }
+
+    #[test]
+    fn date_sort_key_reads_obsolete_and_zoneless_dates() {
+        let spellings: [&[u8]; 4] = [
+            b"11 Nov 2026 06:00:00 GMT",
+            b"Wed, 11 Nov 2026 01:00:00 EST",
+            b"Wed, 11 Nov 26 06:00 +0000 (UTC)",
+            b"Wed, 11 Nov 2026 06:00:00",
+        ];
+
+        for raw in spellings {
+            assert_eq!(date_sort_key(Some(raw)), Some(1_794_376_800), "{raw:?}");
+        }
+
+        // No such day.
+        assert_eq!(date_sort_key(Some(b"30 Feb 2026 06:00:00 +0000")), None);
     }
 
     fn nz(n: u32) -> NonZeroU32 {

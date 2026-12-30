@@ -1,24 +1,5 @@
-[advisories]
-ignore = [
-  # Marvin: RSA key recovery through timing sidechannels, with no
-  # patched version, so it cannot be resolved by upgrading.
-  #
-  # rsa reaches this crate only as a dev dependency, through io-oauth's
-  # jwt-bearer feature, and only to sign the assertion the live tests
-  # trade for an access token. It signs locally with a throwaway
-  # service account key and never decrypts, so there is no
-  # network-observable oracle to time. Nothing the library ships
-  # depends on it.
-  { id = "RUSTSEC-2023-0071", reason = "dev-only JWT signing, no decryption oracle exposed" },
-
-  # chrono is unmaintained, not vulnerable, with no maintained release to
-  # move to. imap-types exposes it in its API (duesee/imap-codec#752), and
-  # the family moves its own code to jiff.
-  { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, see duesee/imap-codec#752" },
-]
-
 [sources]
-allow-org.github = ["pimalaya"]
+allow-org.github = ["pimalaya", "Independent-AI-Labs"]
 unknown-git = "deny"
 unknown-registry = "deny"
 
