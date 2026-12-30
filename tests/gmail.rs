@@ -1,5 +1,3 @@
-//! # Gmail live tests
-//!
 //! Live end-to-end tests against Gmail; ignored by default, need
 //! credentials in the environment.
 //!
@@ -32,19 +30,23 @@
 //! [`oauth_xoauth2_rejected`] needs no credentials: it sends a bogus
 //! token on purpose.
 
-#![cfg(all(feature = "client", feature = "url"))]
+#![cfg(any(
+    feature = "rustls-aws",
+    feature = "rustls-ring",
+    feature = "native-tls"
+))]
 
 mod common;
 
 use std::{borrow::Cow, env, fs, time::Duration};
 
 use io_imap::{
-    client::{ImapRun, error::ImapClientError},
+    client::{ImapClient, ImapClientError, ImapClientStd, ImapClientStdConnectOptions},
     sasl::auth_xoauth2::ImapAuthXoauth2Error,
     session::ImapSessionOpenError,
 };
 use io_oauth::{
-    client::{Oauth20Run, Oauth20Session},
+    client::Oauth20ClientStd,
     rfc7523::{
         assertion::{Oauth20JwtBearerClaims, Oauth20JwtBearerKey},
         auth_grant::Oauth20JwtBearerGrantRequestParams,
@@ -53,11 +55,12 @@ use io_oauth::{
 use io_sasl::{
     mechanism::Sasl, rfc7628::oauthbearer::SaslOauthbearerCreds, xoauth2::SaslXoauth2Creds,
 };
+use pimalaya_stream::tls::Tls;
 use secrecy::ExposeSecret;
 use serde::Deserialize;
 use url::Url;
 
-use crate::common::{app, open, run_client, run_imaps, view};
+use crate::common::{run_client, run_imaps};
 
 const GMAIL_SCOPE: &str = "https://mail.google.com/";
 const DEFAULT_SUBJECT: &str = "google@pimalaya.org";
@@ -103,10 +106,14 @@ fn oauth_xoauth2_rejected() {
         username: String::from("io-xoauth2-test-nobody@pimalaya.org"),
         token: String::from("io-imap-test-not-a-token").into(),
     };
-    let url = Url::parse("imaps://imap.gmail.com").unwrap();
-    let view = view();
+    let opts = ImapClientStdConnectOptions {
+        sasl: Some(Sasl::Xoauth2(creds)),
+        ..Default::default()
+    };
 
-    let err = match open(&view, &url, Some(Sasl::Xoauth2(creds))) {
+    let url = Url::parse("imaps://imap.gmail.com").unwrap();
+
+    let err = match ImapClientStd::connect(&url, opts) {
         Ok(_) => panic!("Gmail accepted a bogus XOAUTH2 token"),
         Err(err) => err,
     };
@@ -135,13 +142,15 @@ fn oauth_oauthbearer() {
         port: 993,
         token: token().into(),
     };
-    let url = Url::parse("imaps://imap.gmail.com").unwrap();
-    let view = view();
-    let opened = open(&view, &url, Some(Sasl::Oauthbearer(creds)));
-    let (mut app, mut session, _) = opened.expect("open");
+    let opts = ImapClientStdConnectOptions {
+        sasl: Some(Sasl::Oauthbearer(creds)),
+        ..Default::default()
+    };
 
-    app.imap_noop(&mut session).expect("NOOP");
-    app.imap_logout(&mut session).expect("LOGOUT");
+    let url = Url::parse("imaps://imap.gmail.com").unwrap();
+    let (mut client, _) = ImapClientStd::connect(&url, opts).expect("connect");
+    client.noop().expect("NOOP");
+    client.logout().expect("LOGOUT");
 }
 
 /// The delegated user whose mailbox the tests borrow.
@@ -201,9 +210,7 @@ fn default_token_uri() -> String {
 ///
 /// The scopes ride in the claims, which is Google's deviation from the
 /// RFC, and io-oauth models it: the token endpoint reads them from there
-/// rather than from the request body. `iat` and `exp` come from the clock
-/// of io-oauth's session (`std` feature), and the grant runs on a
-/// catalogue of its own.
+/// rather than from the request body.
 fn mint_token(key: &str) -> String {
     let key: ServiceAccountKey =
         serde_json::from_str(key).expect("the service account key is valid JSON");
@@ -213,20 +220,21 @@ fn mint_token(key: &str) -> String {
 
     let token_uri: Url = key.token_uri.parse().expect("the token URI is a valid URL");
 
-    let view = view();
-    let mut app = app(&view);
-    let mut session = Oauth20Session::new(token_uri, key.client_email.as_str());
+    let mut client =
+        Oauth20ClientStd::connect(token_uri, &Tls::default(), key.client_email.as_str())
+            .expect("connect to the token endpoint");
 
-    let subject = subject();
     let claims = Oauth20JwtBearerClaims {
         iss: key.client_email.as_str().into(),
-        sub: Some(subject.as_str().into()),
+        sub: Some(subject().into()),
         scope: [Cow::from(GMAIL_SCOPE)].into_iter().collect(),
         ..Default::default()
     };
 
-    let assertion = session
-        .jwt_bearer_assertion_sign(&signer, claims, None, Duration::from_secs(600))
+    // NOTE: iat and exp come from the clock here, in the std client;
+    // the coroutine layer underneath stays clock-free.
+    let assertion = client
+        .sign_jwt_bearer_assertion(&signer, claims, None, Duration::from_secs(600))
         .expect("sign the assertion");
 
     let params = Oauth20JwtBearerGrantRequestParams {
@@ -234,8 +242,8 @@ fn mint_token(key: &str) -> String {
         scope: Default::default(),
     };
 
-    let response = app
-        .oauth20_jwt_bearer_grant_request(&mut session, params)
+    let response = client
+        .request_jwt_bearer_grant(params)
         .expect("trade the assertion for an access token");
 
     match response {

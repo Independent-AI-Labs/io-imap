@@ -1,5 +1,3 @@
-//! # Mailbox names
-//!
 //! Modified UTF-7 codec for IMAP mailbox names (RFC 3501 §5.1.3).
 //!
 //! Callers always pass and receive unicode; encode/decode runs at the
@@ -17,7 +15,7 @@ use log::trace;
 
 /// Rewrites `mbox` to its modified UTF-7 wire form; no-op on Inbox
 /// and on pure ASCII names without `&`.
-pub(crate) fn encode_inplace(mbox: &mut Mailbox<'_>) {
+pub(crate) fn encode_inplace(mbox: &mut Mailbox<'static>) {
     let Mailbox::Other(other) = mbox else { return };
 
     let bytes: &[u8] = other.inner().as_ref();
@@ -44,7 +42,7 @@ pub(crate) fn encode_inplace(mbox: &mut Mailbox<'_>) {
 ///
 /// iCloud answers `BAD Parse Error` to an LSUB pattern sent as a bare
 /// `list-char` token, which every server must read quoted as well.
-pub(crate) fn encode_list_inplace(pattern: &mut ListMailbox<'_>) {
+pub(crate) fn encode_list_inplace(pattern: &mut ListMailbox<'static>) {
     let bytes: &[u8] = match &*pattern {
         ListMailbox::Token(token) => token.as_ref(),
         ListMailbox::String(string) => string.as_ref(),
