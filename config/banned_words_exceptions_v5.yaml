@@ -1,0 +1,307 @@
+exceptions:
+  - rule: bfallback-b
+    path: ^CHANGELOG\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^CHANGELOG\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfall-back-b
+    path: ^CHANGELOG\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^README\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/a-wrong-weekday-keeps-its-date/delta\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/a-wrong-weekday-keeps-its-date/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfall-back-b
+    path: ^cairn/changes/a-wrong-weekday-keeps-its-date/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/a-wrong-weekday-keeps-its-date/tasks\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^cairn/changes/authenticate-cancellation-and-command-outputs/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/coroutine-tag-yield/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/exchanges-end-on-their-own-tag/delta\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/exchanges-end-on-their-own-tag/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/exchanges-end-on-their-own-tag/tasks\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^cairn/changes/idle-and-watcher-lose-nothing/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/only-what-enabled-lists-is-enabled/delta\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/only-what-enabled-lists-is-enabled/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfalling-b
+    path: ^cairn/changes/only-what-enabled-lists-is-enabled/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/only-what-enabled-lists-is-enabled/tasks\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: blazy-b
+    path: ^cairn/changes/response-budgets-and-copyuid-ranges/delta\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/changes/response-budgets-and-copyuid-ranges/proposal\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsmoke-b
+    path: ^cairn/changes/the-server-side/tasks\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/log/2026-11-12-sort-fallback-follows-rfc5256\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/log/2026-11-13-exchanges-end-on-their-own-tag\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bcompatibility-b
+    path: ^cairn/log/2026-11-13-io-sasl-0-2\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/log/2026-11-15-only-what-enabled-lists-is-enabled\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/spec/mailbox-watch\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: blazy-b
+    path: ^cairn/spec/message-copy\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^cairn/spec/message-sort\.md$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^examples/std_client_light\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bshims-b
+    path: ^fuzz/shell\.nix$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bload-bearing-b
+    path: ^src/client\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: blegacy-b
+    path: ^src/client\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^src/client\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^src/client\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bdefaults-to-b
+    path: ^src/rfc2177/idle\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfalling-b
+    path: ^src/rfc2177/idle\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: blegacy-b
+    path: ^src/rfc3501/capability\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: u2014
+    path: ^src/rfc3501/fetch_stream_batch\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfall-back-b
+    path: ^src/rfc3501/fetch_stream_batch\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^src/rfc3501/store\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bdefaults-to-b
+    path: ^src/rfc4315/appenduid\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: u2014
+    path: ^src/rfc4315/expunge_uid\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^src/rfc5256/sort\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: blegacy-b
+    path: ^src/rfc5256/sort\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bdefaults-to-b
+    path: ^src/rfc5256/sort\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: blegacy-b
+    path: ^src/sasl/auth_login\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bsilent
+    path: ^src/session\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bfallback-b
+    path: ^src/watch\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bbest-effort-b
+    path: ^tests/common\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bdefaults-to-b
+    path: ^tests/gmail\.rs$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.
+  - rule: bdefaults-to-b
+    path: ^tests/stalwart\.sh$
+    rationale: Text written by the third-party project pimalaya/io-imap, present in its v0.12.0 release, which this fork tracks.
+    owner: workspace-streams
+    review_date: '2027-06-28'
+    removal: Remove when upstream no longer has the matching text, or when himalaya stops using this fork.

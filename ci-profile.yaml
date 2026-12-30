@@ -1,0 +1,16 @@
+version: 1
+project: io-imap
+languages: [rust]
+tier: poc
+hooks:
+  pre-commit:
+    - gitleaks
+    - block-sensitive-files
+    - check-trusted-exec
+    - check-banned-words
+  commit-msg:
+    - check-commit-message
+    - block-coauthored
+  pre-push:
+    - block-coauthored-history
+    - osv-scan
